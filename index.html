@@ -248,6 +248,26 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cur
 .verify p { margin: 12px 0 0; }
 .verify pre { margin: 8px 0 0; padding: 12px 14px; background: rgba(0, 0, 0, .3); border-radius: 6px; overflow-x: auto; font: 400 .82rem/1.5 var(--font-mono); color: #dce7ff; }
 
+/* Canção "Somos Diferentes" */
+.cancao-video { max-width: 880px; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+.cancao-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.letra { max-width: 880px; margin-top: 22px; }
+.letra summary { display: inline-flex; align-items: center; gap: .6rem; cursor: pointer; list-style: none; padding: .75rem 1.3rem; border: 2px solid var(--agua); border-radius: 6px; color: var(--agua); font: 700 1rem/1.2 var(--font-body); }
+.letra summary::-webkit-details-marker { display: none; }
+.letra summary::after { content: ""; width: .55em; height: .55em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-.12em) rotate(45deg); transition: transform .15s ease; }
+.letra[open] summary::after { transform: translateY(.12em) rotate(-135deg); }
+.letra summary:hover { background: var(--agua); color: var(--bg); }
+.letra-corpo { margin-top: 20px; padding: clamp(20px, 3vw, 32px); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 26px 32px; }
+.estrofe p { margin: 0; color: var(--ink-soft); line-height: 1.7; }
+.estrofe .nome { margin: 0 0 8px; font: 500 .75rem/1.2 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--agua); }
+.estrofe-refrao p:not(.nome) { color: var(--ink); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .letra summary::after { transition: none; } }
+
+/* Botão flutuante da música (em loop, só toca quando se clica) */
+.musica { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 35; display: inline-flex; align-items: center; gap: .55rem; padding: .75rem 1.15rem; border: 2px solid #fff; border-radius: 999px; background: var(--tejo-deep); color: #fff; font: 700 .95rem/1.2 var(--font-body); cursor: pointer; box-shadow: 0 6px 18px rgba(5, 33, 101, .45); }
+.musica:hover { background: #0a3aa8; }
+.musica[aria-pressed="true"] { background: var(--sol); color: #0b1f4a; border-color: #0b1f4a; }
+
 /* Edições EDUCA e CORE */
 [hidden] { display: none !important; }
 .dl-head { max-width: 46rem; margin-bottom: clamp(24px, 4vw, 40px); }
@@ -284,8 +304,8 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cur
 }
 @media (max-width: 480px) {
   .mark { display: none; }
-  .site-head nav ul { gap: 14px; }
-  .site-head nav a { font-size: .88rem; }
+  .site-head nav ul { flex-wrap: wrap; gap: 0 14px; }
+  .site-head nav a { font-size: .88rem; padding: 12px 0 8px; }
   .btn { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -307,6 +327,7 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cur
         <li><a href="#sobre">Sobre</a></li>
         <li><a href="#tecnica">Técnica</a></li>
         <li><a href="#projeto">Projeto</a></li>
+        <li><a href="#cancao">Canção</a></li>
         <li><a href="#transferir">Transferir</a></li>
         <li><a href="#instalacao">Instalação</a></li>
       </ul>
@@ -448,6 +469,60 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cur
           <p>Uma aventura digital em sistema operativo livre. Fomenta a autorregulação, a entreajuda e a literacia digital crítica em ambiente seguro.</p>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <section class="band" id="cancao" aria-labelledby="cancao-titulo" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Canção do projeto</p>
+        <h2 id="cancao-titulo">Somos Diferentes</h2>
+        <p class="lead">Uma canção infantil sobre inclusão e diversidade, criada para a Lezíria OS 1.0 TEJO: tecnologia que inclui, para todas as crianças, sem exceções.</p>
+      </div>
+
+      <div class="cancao-video">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/ZqMULOnWylo"
+          title="Somos Diferentes – canção da Lezíria OS 1.0 TEJO"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen></iframe>
+      </div>
+
+      <details class="letra">
+        <summary>Ler a letra</summary>
+        <div class="letra-corpo">
+          <div class="estrofe">
+            <p class="nome">Verso 1</p>
+            <p>Uns são altos, outros baixos,<br>Uns têm óculos, outros não,<br>Uns correm, outros rodam,<br>Mas todos têm um coração!</p>
+          </div>
+          <div class="estrofe estrofe-refrao">
+            <p class="nome">Refrão</p>
+            <p>Somos diferentes, que bom!<br>Cada cor, cada som, cada dom!<br>Somos diferentes, vem brincar,<br>Cabem todos neste lugar!</p>
+          </div>
+          <div class="estrofe">
+            <p class="nome">Verso 2</p>
+            <p>A lontra nada no rio,<br>A cegonha voa no ar,<br>O campino cavalga,<br>E cada um tem o seu lugar.</p>
+          </div>
+          <div class="estrofe estrofe-refrao">
+            <p class="nome">Refrão</p>
+            <p>Somos diferentes, que bom!<br>Cada cor, cada som, cada dom!<br>Somos diferentes, vem brincar,<br>Cabem todos neste lugar!</p>
+          </div>
+          <div class="estrofe">
+            <p class="nome">Verso 2</p>
+            <p>A lontra nada no rio,<br>A cegonha voa no ar,<br>O campino cavalga,<br>E cada um tem o seu lugar.</p>
+          </div>
+          <div class="estrofe">
+            <p class="nome">Verso 3</p>
+            <p>LezíriaOS, vem aprender,<br>Sem barreiras para crescer!<br>Computador para todos,<br>Aprendemos de mil modos!</p>
+          </div>
+          <div class="estrofe estrofe-refrao">
+            <p class="nome">Remate</p>
+            <p>LezíriaOS, Tejo!</p>
+          </div>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -648,6 +723,54 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cur
     </p>
   </div>
 </footer>
+
+<button id="musica-botao" class="musica" type="button" aria-pressed="false">
+  <span aria-hidden="true">🎵</span>
+  <span class="musica-texto">Ouvir a canção</span>
+</button>
+<audio id="musica-site" src="somos-diferentes.mp3" loop preload="none"></audio>
+
+<script>
+(function () {
+  var audio = document.getElementById('musica-site');
+  var botao = document.getElementById('musica-botao');
+  if (!audio || !botao) return;
+  var texto = botao.querySelector('.musica-texto');
+
+  function estado(ligado) {
+    botao.setAttribute('aria-pressed', ligado ? 'true' : 'false');
+    texto.textContent = ligado ? 'Pausar a canção' : 'Ouvir a canção';
+  }
+
+  botao.addEventListener('click', function () {
+    if (audio.paused) {
+      audio.volume = 0.5;
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () { estado(false); });
+      estado(true);
+    } else {
+      audio.pause();
+      estado(false);
+    }
+  });
+
+  audio.addEventListener('error', function () {
+    botao.setAttribute('aria-pressed', 'false');
+    texto.textContent = 'Canção indisponível';
+  });
+
+  // Se a pessoa carregar no vídeo do YouTube, a música de fundo pausa (evita dois sons ao mesmo tempo).
+  window.addEventListener('blur', function () {
+    setTimeout(function () {
+      var f = document.activeElement;
+      if (f && f.tagName === 'IFRAME' && !audio.paused) {
+        audio.pause();
+        estado(false);
+      }
+    }, 0);
+  });
+})();
+</script>
 
 <script>
 (function () {

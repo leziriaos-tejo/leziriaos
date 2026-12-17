@@ -1,0 +1,58 @@
+<!--
+  BOTÃO "OUVIR A CANÇÃO" (em loop) PARA O SITE www.leziriaos.pt
+  1) Cola a <style> dentro do <style> existente (ou antes de </head>).
+  2) Cola o <button> e o <audio> mesmo antes de </body>, seguidos do <script>.
+  3) Carrega o ficheiro somos-diferentes.mp3 para a raiz do repositório (ao lado do index.html).
+-->
+
+<style>
+  .musica{position:fixed;right:1rem;bottom:1rem;z-index:50;display:flex;align-items:center;gap:.5rem;
+    padding:.7rem 1.1rem;border:2px solid #fff;border-radius:999px;background:#052165;color:#fff;
+    font:inherit;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .musica:hover,
+  .musica:focus-visible{background:#0a3aa8;outline:3px solid #fff;outline-offset:2px}
+</style>
+
+<button id="musica-botao" class="musica" type="button" aria-pressed="false">
+  <span aria-hidden="true">🎵</span>
+  <span class="musica__texto">Ouvir a canção</span>
+</button>
+
+<audio id="musica-site" src="somos-diferentes.mp3" loop preload="none"></audio>
+
+<script>
+(function () {
+  var audio = document.getElementById('musica-site');
+  var botao = document.getElementById('musica-botao');
+  if (!audio || !botao) return;
+  var texto = botao.querySelector('.musica__texto');
+
+  function estado(ligado) {
+    botao.setAttribute('aria-pressed', ligado ? 'true' : 'false');
+    texto.textContent = ligado ? 'Pausar a canção' : 'Ouvir a canção';
+  }
+
+  botao.addEventListener('click', function () {
+    if (audio.paused) {
+      audio.volume = 0.5;
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () { estado(false); });
+      estado(true);
+    } else {
+      audio.pause();
+      estado(false);
+    }
+  });
+
+  // Se a pessoa carregar no vídeo do YouTube, a música de fundo pausa (evita dois sons ao mesmo tempo).
+  window.addEventListener('blur', function () {
+    setTimeout(function () {
+      var f = document.activeElement;
+      if (f && f.tagName === 'IFRAME' && !audio.paused) {
+        audio.pause();
+        estado(false);
+      }
+    }, 0);
+  });
+})();
+</script>

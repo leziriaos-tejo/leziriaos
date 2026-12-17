@@ -1,0 +1,106 @@
+<!--
+  SECÇÃO "CANÇÃO" PARA O SITE www.leziriaos.pt  (vídeo do YouTube + letra)
+  1) Cola a <style> mais abaixo dentro do <style> existente (ou mesmo antes de </head>).
+  2) Cola a <section id="cancao"> entre a secção "Projeto" e a secção "Transferir".
+  3) No menu, junta: <li><a href="#cancao">Canção</a></li>
+-->
+
+<style>
+  .cancao{background:#052165;color:#fff;padding:clamp(2.5rem,6vw,4.5rem) 1rem}
+  .cancao__inner{max-width:880px;margin:0 auto;text-align:center}
+  .cancao__etiqueta{margin:0 0 .5rem;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+  .cancao h2{margin:0 0 .75rem;color:inherit}
+  .cancao p{margin:0 auto 1.5rem;max-width:60ch}
+  .cancao__video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+  .cancao__video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+  /* Letra */
+  .cancao__letra{margin:1.75rem auto 0;max-width:560px}
+  .cancao__letra summary{display:inline-block;cursor:pointer;padding:.65rem 1.4rem;border:2px solid #fff;border-radius:999px;font-weight:700}
+  .cancao__letra summary:hover,
+  .cancao__letra summary:focus-visible{background:#fff;color:#052165;outline:none}
+  .cancao__letra-corpo{margin-top:1.5rem;padding:1.5rem 1.25rem;border-radius:14px;background:rgba(255,255,255,.08);line-height:1.6}
+  .cancao__letra-corpo p{margin:0 auto 1.25rem}
+  .cancao__letra-corpo p:last-child{margin-bottom:0}
+  .cancao__parte{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:.25rem!important}
+  .cancao__refrao{font-weight:700}
+</style>
+
+<section id="cancao" class="cancao" aria-labelledby="cancao-titulo">
+  <div class="cancao__inner">
+    <p class="cancao__etiqueta">Canção do projeto</p>
+    <h2 id="cancao-titulo">Somos Diferentes</h2>
+    <p>
+      Uma canção infantil sobre inclusão e diversidade, criada para a Lezíria OS 1.0 TEJO:
+      tecnologia que inclui, para todas as crianças, sem exceções.
+    </p>
+
+    <div class="cancao__video">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/ZqMULOnWylo"
+        title="Somos Diferentes – canção da Lezíria OS 1.0 TEJO"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
+        allowfullscreen></iframe>
+    </div>
+
+    <details class="cancao__letra">
+      <summary>Ler a letra</summary>
+      <div class="cancao__letra-corpo">
+
+        <p class="cancao__parte">Verso 1</p>
+        <p>
+          Uns são altos, outros baixos,<br>
+          Uns têm óculos, outros não,<br>
+          Uns correm, outros rodam,<br>
+          Mas todos têm um coração!
+        </p>
+
+        <p class="cancao__parte">Refrão</p>
+        <p class="cancao__refrao">
+          Somos diferentes, que bom!<br>
+          Cada cor, cada som, cada dom!<br>
+          Somos diferentes, vem brincar,<br>
+          Cabem todos neste lugar!
+        </p>
+
+        <p class="cancao__parte">Verso 2</p>
+        <p>
+          A lontra nada no rio,<br>
+          A cegonha voa no ar,<br>
+          O campino cavalga,<br>
+          E cada um tem o seu lugar.
+        </p>
+
+        <p class="cancao__parte">Refrão</p>
+        <p class="cancao__refrao">
+          Somos diferentes, que bom!<br>
+          Cada cor, cada som, cada dom!<br>
+          Somos diferentes, vem brincar,<br>
+          Cabem todos neste lugar!
+        </p>
+
+        <p class="cancao__parte">Verso 2</p>
+        <p>
+          A lontra nada no rio,<br>
+          A cegonha voa no ar,<br>
+          O campino cavalga,<br>
+          E cada um tem o seu lugar.
+        </p>
+
+        <p class="cancao__parte">Verso 3</p>
+        <p>
+          LezíriaOS, vem aprender,<br>
+          Sem barreiras para crescer!<br>
+          Computador para todos,<br>
+          Aprendemos de mil modos!
+        </p>
+
+        <p class="cancao__parte">Remate</p>
+        <p class="cancao__refrao">LezíriaOS, Tejo!</p>
+
+      </div>
+    </details>
+  </div>
+</section>
